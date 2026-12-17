@@ -1,0 +1,11 @@
+-- Create these measures in Power BI after loading loan_portfolio.
+Total Loans = DISTINCTCOUNT(loan_portfolio[loan_id])
+Total Disbursed KES = SUM(loan_portfolio[principal_kes])
+Total Collected KES = SUM(loan_portfolio[amount_paid_kes])
+Total Outstanding KES = SUM(loan_portfolio[outstanding_kes])
+Collection Rate % = DIVIDE([Total Collected KES], [Total Disbursed KES])
+Defaulted Loans = CALCULATE([Total Loans], loan_portfolio[loan_status] = "Defaulted")
+Default Rate % = DIVIDE([Defaulted Loans], [Total Loans])
+PAR30 Exposure KES = CALCULATE([Total Outstanding KES], loan_portfolio[days_past_due] > 30)
+PAR30 Rate % = DIVIDE([PAR30 Exposure KES], [Total Outstanding KES])
+Average Credit Score = AVERAGE(loan_portfolio[credit_score])
